@@ -35,7 +35,24 @@ class TestCorrelationMetrics(unittest.TestCase):
     self.assertEqual(corr.theils_u(y, x), 1.0)
     # y does not predict x perfectly
     self.assertLess(corr.theils_u(x, y), 1.0)
-  
+
+  def test_get_type(self):
+    self.assertEqual(corr.get_type([1, 2, 2.5]), 'continuous')
+    self.assertEqual(corr.get_type([1, 0, 1]), 'binary')
+    self.assertEqual(corr.get_type(['a', 'b', 'c']), 'categorical')
+
+  def test_regress(self):
+    x_cat = [1, 0, 2, 0, 1, 2, 0, 1, 0, 2, 0]
+    y_bin = [1, 0, 1, 0, 1, 1, 0, 1, 0, 1, 0]
+    np.random.seed(88)
+    y_cont = np.array(y_bin) + np.random.uniform(0, .1, len(y_bin))
+    auc = corr.regress(x_cat, y_bin)
+    self.assertEqual(auc, 1)
+    r2 = corr.regress(x_cat, y_cont)
+    self.assertGreater(r2, .9)
+    r2 = corr.regress(y_bin, y_cont)
+    self.assertGreater(r2, .9)
+ 
 
 if __name__ == '__main__':
   unittest.main()

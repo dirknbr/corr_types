@@ -3,10 +3,10 @@
 We have 3 data types: continuous, categorical, and binary.
 
 1. Continuous - continous: Pearson corr or Spearman
-2. Binary - continuous: Point biserial 
-3. Binary - binary: Cramer V
-4. Binary - categorical: Cramer V
-5. Continuous - categorical: Correlation ratio
+2. Binary - continuous: Point biserial, R2
+3. Binary - binary: Cramer V, AUC
+4. Binary - categorical: Cramer V, AUC
+5. Continuous - categorical: Correlation ratio, R2
 6. Categorical - categorical: Theil's U (asymmetric), Cramer V
 
 
@@ -25,4 +25,5 @@ print(correlation_ratio(x_cat, x_cont)) # cat cont
 print(np.corrcoef(x_cont, x_cont)[0, 1]) # cont cont
 print(theils_u(x_cat, x_cat2)) # cat cat (Theil's U)
 print(spearman_corr(x_cont, x_cont)) # cont cont (Spearman)
+print(regress(x_cat, x_cont)) # cat cont
 ```
