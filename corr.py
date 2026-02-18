@@ -11,6 +11,7 @@ from scipy.stats import chi2_contingency
 from scipy.stats import pointbiserialr
 from scipy.stats import entropy
 from scipy.stats import spearmanr
+from scipy.stats import kruskal
 import statsmodels.formula.api as smf
 import statsmodels as sm
 from sklearn import metrics
@@ -85,6 +86,15 @@ def spearman_corr(x, y):
   assert get_type(x) == 'continuous'
   assert get_type(y) == 'continuous'
   return spearmanr(x, y)[0]
+
+def get_kruskal(x, y):
+  """Kruskal test that median is the same for all groups."""
+  assert len(x) == len(y)
+  assert get_type(x) == 'categorical'
+  assert get_type(y) == 'continuous'
+  groups = [y[x == g] for g in np.unique(x)]
+  # https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.kruskal.html
+  return kruskal(*groups)  
 
 def get_type(x):
   if not isinstance(x, pd.Series):

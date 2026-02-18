@@ -36,6 +36,13 @@ class TestCorrelationMetrics(unittest.TestCase):
     # y does not predict x perfectly
     self.assertLess(corr.theils_u(x, y), 1.0)
 
+  def test_kruskal(self):
+    np.random.seed(88)
+    x = np.random.choice(['a', 'b', 'c'], 20)
+    y = np.random.normal(0, 1, 20)
+    h, pval = corr.get_kruskal(x, y)
+    self.assertGreater(pval, .05)
+
   def test_get_type(self):
     self.assertEqual(corr.get_type([1, 2, 2.5]), 'continuous')
     self.assertEqual(corr.get_type([1, 0, 1]), 'binary')
